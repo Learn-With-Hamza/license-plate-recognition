@@ -35,22 +35,7 @@ python 4_evaluate.py            # measure the detector and the OCR
 python 5_demo.py car.jpg        # run everything on one photo
 ```
 
-## What we started from and what we changed
 
-The first version was made by Hamza Sohail in June 2026 on the PC of his friend
-Fahaam Ihsan, so the
-[old repository](https://github.com/Wingtwisterr/license-plate-detection) and its
-commit are under Fahaam's name. The baseline model comes from that version.
-
-Changes in this version:
-
-- Repeated photos are removed before splitting. In the original split, 21 of the
-  44 test photos were also in the training set.
-- The OCR keeps the most confident result instead of the longest one, and
-  ignores small text like state names.
-- OCR accuracy is measured against the real plate text. An AI assistant (Claude)
-  read the plates first and we checked every one against its picture.
-- EasyOCR and Tesseract are compared with four preprocessing methods.
 
 ## Results
 
