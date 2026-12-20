@@ -1,0 +1,9 @@
+ultralytics
+easyocr
+pytesseract
+pyyaml
+opencv-python
+# Intel Macs only get an old PyTorch (2.2.2), which needs NumPy 1
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"
+opencv-python==4.9.0.80; sys_platform == "darwin" and platform_machine == "x86_64"
+opencv-python-headless==4.9.0.80; sys_platform == "darwin" and platform_machine == "x86_64"

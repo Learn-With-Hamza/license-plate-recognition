@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+# photos and model files stay off GitHub
+dataset/
+plate_crops/
+results/
+runs/
+*.pt
