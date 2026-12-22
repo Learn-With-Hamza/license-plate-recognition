@@ -71,3 +71,25 @@ The plates were cropped with the true boxes, so this measures only the OCR:
 
 EasyOCR was better than Tesseract with every method. The test set is small, so
 one plate changes the fully correct score by about 3.6%.
+
+## Test on Pakistani plates
+
+We took 16 photos of real Pakistani cars and bikes in an underground parking
+area (ICT, Punjab, Sindh and KPK plates). The photos are not on GitHub. The
+model was not retrained, so this shows how well it works on plates it was
+never trained on.
+
+| Group | Photos | Plate found | Fully correct |
+|---|---|---|---|
+| Cars | 10 | 9 | 5 |
+| Bikes | 6 | 4 | 0 |
+| All | 16 | 13 | 5 |
+
+Main reasons for mistakes:
+
+- Bike plates have two lines, so the OCR read only one line or put them in the
+  wrong order (SGK 9995 read as 99, AWO 905 read as 905AMD).
+- Sideways or tilted plates were not found at all.
+- One wrong character spoils the plate (FT2994 read as FT2094, NY911 as MY911).
+- The logo between T and 8524 split the plate, so only 8524 was read.
+- A "Paid Parking" sign was detected as a plate and read with 100% confidence.

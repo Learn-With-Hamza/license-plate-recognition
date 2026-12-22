@@ -7,3 +7,6 @@ plate_crops/
 results/
 runs/
 *.pt
+# real Pakistani photos stay private
+pk-plates/
+pk_photos/
