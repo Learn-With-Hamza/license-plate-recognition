@@ -1,13 +1,5 @@
 # License Plate Detection and Recognition
 
-CS344 Artificial Intelligence Lab, Air University Islamabad (BSCS ev V B)
-
-| Name | Roll no. | Main part |
-|---|---|---|
-| Hamza Sohail | 242701 | YOLOv8 training and tuning, pipeline code |
-| Abdullah Haider | 242839 | Dataset preparation, plate text labelling |
-| Anzar Shah | 242824 | OCR preprocessing, EasyOCR vs Tesseract, report |
-
 The program finds the number plate in a car photo with YOLOv8, crops it, cleans
 it with OpenCV and reads the text with EasyOCR or Tesseract.
 
@@ -34,14 +26,6 @@ python 3_label_plates.py        # makes ground_truth.csv, fill in the plate text
 python 4_evaluate.py            # measure the detector and the OCR
 python 5_demo.py car.jpg        # run everything on one photo
 ```
-
-## Who works on which part
-
-| Member | Files to know | What to explain in the viva |
-|---|---|---|
-| Hamza | `2_train.py`, `5_demo.py`, `plate_reader.py` (`crop_plate`, `default_model`) | why YOLOv8, transfer learning, epochs and early stopping, precision, recall and mAP, how the demo joins the steps |
-| Abdullah | `1_prepare_dataset.py`, `3_label_plates.py`, `ground_truth.csv` | the 134 repeated photos and how MD5 found them, the 80/10/10 split, the YOLO label format, how the answer key was made, the Pakistani photos |
-| Anzar | `plate_reader.py` (`preprocess`, `run_easyocr`, `run_tesseract`, `read_plate`), `4_evaluate.py` | the 4 cleaning methods, why the most confident reading is kept, edit distance, EasyOCR vs Tesseract results |
 
 ## Results
 
@@ -99,3 +83,16 @@ Main reasons for mistakes:
 - One wrong character spoils the plate (FT2994 read as FT2094, NY911 as MY911).
 - The logo between T and 8524 split the plate, so only 8524 was read.
 - A "Paid Parking" sign was detected as a plate and read with 100% confidence.
+
+## Contributors
+
+Started as a group project for the AI Lab at Air University Islamabad.
+
+- Hamza Sohail: YOLOv8 training and tuning, pipeline code
+- Abdullah Haider: dataset preparation, plate text labelling
+- Anzar Shah: OCR preprocessing, EasyOCR vs Tesseract comparison, report
+
+## License
+
+AGPL-3.0, see [LICENSE](LICENSE). The project uses Ultralytics YOLOv8, which is
+also AGPL-3.0. The Kaggle dataset is not included and has its own license.
